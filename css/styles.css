@@ -1,0 +1,367 @@
+/* base css below: */
+:root {
+    --bg: #f7efff;
+    --surface: #fff5fb;
+    --border: rgba(55, 16, 94, 0.18);
+
+    --text: #2a0f3f;
+    --muted: rgba(42, 15, 63, 0.72);
+
+    --accent: #7c3aed;
+    --accent-2: #ec4899;
+
+    --shadow: 0 10px 24px rgba(42, 15, 63, 0.12);
+
+
+
+
+    --card_bg: rgba(255, 255, 255, 0.85);
+    --card_border: rgba(55, 16, 94, 0.12);
+
+    --panel_bg: rgba(167, 140, 212, 0.178);
+    --panel_border: rgba(55, 16, 94, 0.18);
+
+    --panel_text: #2a0f3f;
+    --panel_muted: rgba(42, 15, 63, 0.72);
+
+
+
+    --modal_bg: rgba(255, 255, 255, 0.95);
+    --modal_border: rgba(55, 16, 94, 0.18);
+    --modal_divider: rgba(55, 16, 94, 0.12);
+    --close_filter: none;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+}
+
+main {
+    flex: 1;
+    padding-bottom: 2.5rem;
+}
+
+
+/* header css below: */
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-title-color {
+    color: var(--accent);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.header_title {
+    margin: 0;
+    font-size: 2.75rem;
+    font-weight: 750;
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: flex-start;
+}
+
+.nav-list a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    text-decoration: underline;
+    color: var(--accent);
+}
+
+.nav-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+}
+
+.header-tags {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.tag-badge {
+    background: var(--accent);
+    color: white;
+}
+
+
+
+/* control section css below (upload csv prompt): */
+.theme-card {
+    background: var(--card_bg);
+    border: 1px solid var(--card_border);
+    box-shadow: var(--shadow);
+}
+
+#csvFileInput {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--card_border);
+}
+
+#csvFileInput::file-selector-button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+
+    height: 44px;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+}
+
+#csvFileInput::file-selector-button:hover {
+    background-color: var(--accent-2);
+}
+
+.form-select {
+    background-color: var(--surface);
+    color: var(--panel_text);
+    border: 1px solid var(--card_border);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000000'%3E%3Cpath d='M7.247 11.14 2.451 5.658c-.566-.647-.106-1.658.753-1.658h9.592c.86 0 1.32 1.01.753 1.658L8.753 11.14a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+
+}
+
+.form-select option {
+    background-color: #efe3ff;
+    color: #2a0f3f;
+}
+
+.form-select:disabled {
+    background-color: var(--panel_bg);
+    color: var(--panel_muted);
+    border: 1px solid var(--panel_border);
+    opacity: 1;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%0fffff'%3E%3Cpath d='M7.247 11.14 2.451 5.658c-.566-.647-.106-1.658.753-1.658h9.592c.86 0 1.32 1.01.753 1.658L8.753 11.14a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+}
+
+
+.form-select,
+#csvFileInput {
+    height: 44px;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+}
+
+.input-group {
+    align-items: stretch;
+}
+
+#statusText {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+#uploadHelp {
+    color: var(--accent);
+}
+
+.form-label {
+    margin-bottom: 0.25rem;
+    color: var(--text);
+}
+
+
+
+/* results section css below (under upload csv card): */
+#resultsSection {
+    margin-top: 1rem;
+}
+
+#emptyState {
+    color: var(--muted);
+}
+
+#emptyState h3 {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.results-title {
+    color: var(--accent);
+}
+
+.items-count {
+    color: var(--muted);
+}
+
+
+/* each catalog card css below (in results): */
+.card h5 {
+    font-size: 1.05rem;
+}
+
+.card p {
+    font-size: 0.9rem;
+}
+
+.card {
+    border-radius: 0.75rem;
+    cursor: default;
+    transition: none;
+}
+
+.card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.catalog-card {
+    cursor: pointer;
+    background: var(--panel_bg);
+    border: 1px solid var(--panel_border);
+    color: var(--panel_text);
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.catalog-card .card-title {
+    color: var(--panel_text);
+}
+
+.catalog-card p {
+    color: var(--panel_muted);
+}
+
+.catalog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: #c084fc;
+}
+
+.modal-body h6 {
+    margin-top: 1rem;
+}
+
+.modal.fade .modal-dialog {
+    transform: translateY(30px);
+    transition: transform 0.2s ease;
+}
+
+.modal.show .modal-dialog {
+    transform: translateY(0);
+}
+
+.modal-content {
+    background: var(--modal_bg);
+    border: 1px solid var(--modal_border);
+    border-color: #c084fc;
+    color: var(--panel_text);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--modal_divider);
+}
+
+.btn-close {
+    filter: var(--close_filter);
+}
+
+
+.modal-title,
+.modal-body,
+.modal-body p,
+.modal-body h6 {
+    color: var(--panel_text);
+}
+
+
+/* footer css below: */
+.footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+
+/* dark mode: */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #140a24;
+        --surface: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.14);
+
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+
+        --accent: #c084fc;
+        --accent-2: #fb7185;
+
+        --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+        --card_bg: rgba(167, 140, 212, 0.178);
+        --card_border: rgba(241, 241, 241, 0.212);
+
+        --panel_bg: rgba(32, 22, 48, 0.95);
+        --panel_border: rgba(241, 241, 241, 0.212);
+
+        --panel_text: rgba(255, 255, 255, 0.92);
+        --panel_muted: rgba(255, 255, 255, 0.72);
+
+
+        --modal_bg: rgba(32, 22, 48, 0.95);
+        --modal_border: rgba(241, 241, 241, 0.212);
+        --modal_divider: rgba(255, 255, 255, 0.15);
+        --close_filter: invert(1) grayscale(100%);
+    }
+
+    .form-select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Cpath d='M7.247 11.14 2.451 5.658c-.566-.647-.106-1.658.753-1.658h9.592c.86 0 1.32 1.01.753 1.658L8.753 11.14a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    }
+
+    .form-select option {
+        background-color: rgba(32, 22, 48, 1);
+        color: rgba(255, 255, 255, 0.92);
+    }
+
+}
